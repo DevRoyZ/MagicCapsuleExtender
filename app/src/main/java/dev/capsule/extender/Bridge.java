@@ -5,7 +5,7 @@ public class Bridge extends NotificationListenerService {
  static android.content.SharedPreferences prefs(Context c){return c.getSharedPreferences("rules",0);}
  static NotificationManager nm(Context c){return c.getSystemService(NotificationManager.class);}
  static void channel(Context c){NotificationChannel ch=new NotificationChannel(CHANNEL,"Capsule live",NotificationManager.IMPORTANCE_DEFAULT); ch.setSound(null,null); ch.enableVibration(false); nm(c).createNotificationChannel(ch);}
- static Notification.Builder builder(Context c,String title,String detail){channel(c); Notification.Builder b=new Notification.Builder(c,CHANNEL).setSmallIcon(R.drawable.ic_capsule).setContentTitle(title).setContentText(detail).setOngoing(true).setOnlyAlertOnce(true).setVisibility(Notification.VISIBILITY_PRIVATE); if(Build.VERSION.SDK_INT>=36)b.setRequestPromotedOngoing(true); return b;}
+ static Notification.Builder builder(Context c,String title,String detail){channel(c); Notification.Builder b=new Notification.Builder(c,CHANNEL).setSmallIcon(R.drawable.ic_capsule).setContentTitle(title).setContentText(detail).setOngoing(true).setOnlyAlertOnce(true).setVisibility(Notification.VISIBILITY_PRIVATE); if(Build.VERSION.SDK_INT>=36){Bundle extras=new Bundle(); extras.putBoolean("android.requestPromotedOngoing",true); b.addExtras(extras); b.setStyle(new Notification.BigTextStyle().bigText(detail));} return b;}
  static void test(Context c){nm(c).notify(TEST,builder(c,"Capsule Test","Đang thử nghiệm • 45%").setProgress(100,45,false).setTimeoutAfter(120000).build());}
  @Override public void onListenerConnected(){instance=this; refresh();}
  @Override public void onListenerDisconnected(){instance=null; clear();}
